@@ -1,12 +1,51 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import LandingScreen from "@/components/game/LandingScreen";
+import SetupScreen from "@/components/game/SetupScreen";
+import GameScreen from "@/components/game/GameScreen";
+
+export type GameImage = {
+  emoji?: string;
+  imageUrl?: string;
+  desc: string;
+};
+
+export type GameMode = "landing" | "setup" | "playing";
 
 const Index = () => {
+  const [gameMode, setGameMode] = useState<GameMode>("landing");
+  const [gameImages, setGameImages] = useState<GameImage[]>([]);
+
+  const handleStartSetup = () => {
+    setGameMode("setup");
+  };
+
+  const handleStartGame = (images: GameImage[]) => {
+    setGameImages(images);
+    setGameMode("playing");
+  };
+
+  const handleBackToLanding = () => {
+    setGameMode("landing");
+    setGameImages([]);
+  };
+
+  const handleBackToSetup = () => {
+    setGameMode("setup");
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-game-bg via-primary to-game-bg">
+      {gameMode === "landing" && <LandingScreen onStartSetup={handleStartSetup} />}
+      {gameMode === "setup" && (
+        <SetupScreen onStartGame={handleStartGame} onBack={handleBackToLanding} />
+      )}
+      {gameMode === "playing" && (
+        <GameScreen
+          gameImages={gameImages}
+          onBack={handleBackToSetup}
+          onReset={() => setGameMode("setup")}
+        />
+      )}
     </div>
   );
 };
