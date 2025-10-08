@@ -107,8 +107,7 @@ const GameScreen = ({ gameImages, onBack, onReset }: GameScreenProps) => {
         <div className="flex flex-col md:flex-row items-center justify-between mb-4 gap-4">
           <Button
             onClick={onBack}
-            variant="secondary"
-            className="bg-game-teal hover:bg-game-teal/90 text-white"
+            className="bg-gradient-to-r from-game-teal to-game-purple hover:from-game-purple hover:to-game-teal text-white shadow-md hover:shadow-lg transition-all duration-300"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back
@@ -120,26 +119,26 @@ const GameScreen = ({ gameImages, onBack, onReset }: GameScreenProps) => {
         </div>
 
         {/* Controls */}
-        <Card className="p-4 mb-4">
+        <Card className="p-4 mb-4 shadow-card bg-gradient-card border-2 border-white/20">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2">
               <Button
                 onClick={startGame}
                 disabled={gameStarted}
-                className="bg-game-coral hover:bg-game-coral/90 text-white font-bold"
+                className="bg-gradient-to-r from-game-coral to-game-pink hover:from-game-pink hover:to-game-coral text-white font-bold shadow-md hover:shadow-lg transition-all duration-300 disabled:opacity-50"
               >
                 Start Game
               </Button>
               <Button
                 onClick={makeNextCall}
                 disabled={!gameStarted}
-                className="bg-game-coral hover:bg-game-coral/90 text-white font-bold"
+                className="bg-gradient-to-r from-game-purple to-game-teal hover:from-game-teal hover:to-game-purple text-white font-bold shadow-md hover:shadow-lg transition-all duration-300 disabled:opacity-50"
               >
                 Next Call
               </Button>
               <Button
                 onClick={resetGame}
-                className="bg-game-teal hover:bg-game-teal/90 text-white font-bold"
+                className="bg-gradient-to-r from-game-orange to-game-coral hover:from-game-coral hover:to-game-orange text-white font-bold shadow-md hover:shadow-lg transition-all duration-300"
               >
                 Reset Game
               </Button>
@@ -159,30 +158,30 @@ const GameScreen = ({ gameImages, onBack, onReset }: GameScreenProps) => {
         </Card>
 
         {/* Status */}
-        <Card className="p-3 mb-4 bg-white">
-          <p className="text-center font-semibold">
+        <Card className="p-4 mb-4 bg-gradient-to-r from-white to-purple-50 shadow-soft border-2 border-game-purple/20">
+          <p className="text-center font-bold text-lg text-game-purple">
             {!gameStarted
-              ? "Click 'Start Game' to begin!"
+              ? "🎮 Click 'Start Game' to begin!"
               : currentCall
-              ? `Called: ${currentCall.desc} | Remaining: ${availableItems.length}`
-              : "Click 'Next Call' to continue"}
+              ? `🎯 Called: ${currentCall.desc} | 📊 Remaining: ${availableItems.length}`
+              : "👉 Click 'Next Call' to continue"}
           </p>
         </Card>
 
         {/* Game Area */}
         <div className="grid lg:grid-cols-[1fr,400px] gap-4">
           {/* Ticket Section */}
-          <Card className="p-4 md:p-6">
-            <h2 className="text-2xl font-bold mb-4 text-center">🎫 Your Ticket</h2>
+          <Card className="p-4 md:p-6 shadow-card bg-gradient-card border-2 border-white/20">
+            <h2 className="text-3xl font-bold mb-6 text-center text-game-purple">🎫 Your Ticket</h2>
             <TicketGrid
               ticket={ticket}
               markedCells={markedCells}
               onToggleCell={toggleCell}
             />
             {wins.length > 0 && (
-              <div className="mt-6 bg-game-success text-white p-4 rounded-lg text-center">
-                <p className="text-xl font-bold">🎉 CONGRATULATIONS! 🎉</p>
-                <p className="mt-2">You won: {wins.join(", ")}</p>
+              <div className="mt-6 bg-gradient-to-r from-game-success to-game-teal text-white p-6 rounded-xl text-center shadow-glow animate-pulse-glow">
+                <p className="text-2xl font-bold">🎉 CONGRATULATIONS! 🎉</p>
+                <p className="mt-2 text-lg font-semibold">You won: {wins.join(", ")}</p>
               </div>
             )}
           </Card>

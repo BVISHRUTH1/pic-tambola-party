@@ -48,12 +48,26 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         game: {
-          bg: "hsl(var(--game-bg))",
+          'bg-start': "hsl(var(--game-bg-start))",
+          'bg-mid': "hsl(var(--game-bg-mid))",
+          'bg-end': "hsl(var(--game-bg-end))",
           coral: "hsl(var(--game-coral))",
           teal: "hsl(var(--game-teal))",
           orange: "hsl(var(--game-orange))",
+          purple: "hsl(var(--game-purple))",
+          pink: "hsl(var(--game-pink))",
           success: "hsl(var(--game-success))",
+          marked: "hsl(var(--game-marked))",
         },
+      },
+      backgroundImage: {
+        'gradient-game': 'linear-gradient(135deg, hsl(var(--game-bg-start)) 0%, hsl(var(--game-bg-mid)) 50%, hsl(var(--game-bg-end)) 100%)',
+        'gradient-card': 'linear-gradient(to bottom right, white, hsl(262 83% 58% / 0.05))',
+      },
+      boxShadow: {
+        'soft': 'var(--shadow-soft)',
+        'glow': 'var(--shadow-glow)',
+        'card': 'var(--shadow-card)',
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -81,6 +95,9 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "float": "float 3s ease-in-out infinite",
+        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
+        "shimmer": "shimmer 2s linear infinite",
       },
     },
   },

@@ -17,34 +17,41 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 250 70% 60%;
+    --primary: 262 83% 58%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 195 100% 60%;
+    --secondary: 189 94% 43%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: 15 100% 70%;
+    --accent: 340 82% 52%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --game-bg: 250 70% 60%;
-    --game-coral: 0 90% 68%;
-    --game-teal: 180 65% 55%;
-    --game-orange: 25 100% 65%;
+    --game-bg-start: 262 83% 58%;
+    --game-bg-mid: 237 74% 62%;
+    --game-bg-end: 189 94% 43%;
+    --game-coral: 340 82% 52%;
+    --game-teal: 189 94% 43%;
+    --game-orange: 33 100% 53%;
+    --game-purple: 262 83% 58%;
+    --game-pink: 322 85% 55%;
     --game-success: 142 71% 45%;
+    --game-marked: 340 82% 62%;
     
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 250 70% 60%;
+    --ring: 262 83% 58%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    --shadow-elegant: 0 10px 30px -10px hsl(250 70% 60% / 0.3);
+    --shadow-soft: 0 4px 20px -4px hsl(262 83% 58% / 0.15);
+    --shadow-glow: 0 0 40px hsl(262 83% 58% / 0.3);
+    --shadow-card: 0 10px 40px -10px hsl(262 83% 58% / 0.25);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -58,30 +65,60 @@ All colors MUST be HSL.
     --popover: 240 10% 12%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 250 70% 65%;
+    --primary: 262 83% 65%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 195 100% 60%;
+    --secondary: 189 94% 50%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
 
-    --accent: 15 100% 70%;
+    --accent: 340 82% 60%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 50.6%;
     --destructive-foreground: 0 0% 100%;
 
-    --game-bg: 250 70% 25%;
-    --game-coral: 0 90% 68%;
-    --game-teal: 180 65% 55%;
-    --game-orange: 25 100% 65%;
+    --game-bg-start: 262 83% 25%;
+    --game-bg-mid: 237 74% 30%;
+    --game-bg-end: 189 94% 25%;
+    --game-coral: 340 82% 52%;
+    --game-teal: 189 94% 43%;
+    --game-orange: 33 100% 53%;
+    --game-purple: 262 83% 58%;
+    --game-pink: 322 85% 55%;
     --game-success: 142 71% 45%;
+    --game-marked: 340 82% 62%;
     
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 250 70% 65%;
+    --ring: 262 83% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(262 83% 58% / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(262 83% 58% / 0.6); }
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
   }
 }
 

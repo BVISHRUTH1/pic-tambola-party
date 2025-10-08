@@ -7,6 +7,9 @@
     <meta name="description" content="Play Image Tambola online - the classic bingo game reimagined with emojis and custom pictures. Create your own tickets and enjoy the fun party game!" />
     <meta name="author" content="Image Tambola" />
     <meta name="keywords" content="tambola, bingo, image bingo, picture bingo, party game, online game" />
+    <meta name="theme-color" content="#667eea" />
+
+    <link rel="manifest" href="/manifest.json" />
 
     <meta property="og:title" content="Image Tambola - Play Bingo with Pictures" />
     <meta property="og:description" content="The classic tambola game reimagined with pictures! Play with default emojis or upload custom images." />
@@ -22,5 +25,15 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Register service worker for offline functionality
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js')
+            .then(registration => console.log('SW registered:', registration))
+            .catch(err => console.log('SW registration failed:', err));
+        });
+      }
+    </script>
   </body>
 </html>

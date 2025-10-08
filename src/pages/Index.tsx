@@ -34,7 +34,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-game-bg via-primary to-game-bg">
+    <div className="min-h-screen bg-gradient-game">
       {gameMode === "landing" && <LandingScreen onStartSetup={handleStartSetup} />}
       {gameMode === "setup" && (
         <SetupScreen onStartGame={handleStartGame} onBack={handleBackToLanding} />

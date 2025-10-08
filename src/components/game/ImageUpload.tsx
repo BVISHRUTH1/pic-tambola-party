@@ -54,7 +54,7 @@ const ImageUpload = ({ images, onImagesChange }: ImageUploadProps) => {
     <div className="space-y-4">
       <Button
         onClick={() => fileInputRef.current?.click()}
-        className="bg-game-orange hover:bg-game-orange/90 text-white font-bold"
+        className="bg-gradient-to-r from-game-orange to-game-pink hover:from-game-pink hover:to-game-orange text-white font-bold shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105"
       >
         📁 Upload Images
       </Button>

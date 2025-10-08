@@ -1,0 +1,17 @@
+{
+  "name": "Image Tambola - Picture Bingo Game",
+  "short_name": "Image Tambola",
+  "description": "Play the classic tambola game with fun images and emojis!",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

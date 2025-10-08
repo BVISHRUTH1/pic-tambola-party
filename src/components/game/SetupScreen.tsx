@@ -36,8 +36,7 @@ const SetupScreen = ({ onStartGame, onBack }: SetupScreenProps) => {
         <div className="flex items-center mb-8">
           <Button
             onClick={onBack}
-            variant="secondary"
-            className="bg-game-teal hover:bg-game-teal/90 text-white"
+            className="bg-gradient-to-r from-game-teal to-game-purple hover:from-game-purple hover:to-game-teal text-white shadow-md hover:shadow-lg transition-all duration-300"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back
@@ -48,9 +47,9 @@ const SetupScreen = ({ onStartGame, onBack }: SetupScreenProps) => {
           <div className="w-24" /> {/* Spacer for centering */}
         </div>
 
-        <Card className="p-6 md:p-8">
+        <Card className="p-6 md:p-8 shadow-card bg-gradient-card border-2 border-white/20">
           <div className="mb-8">
-            <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+            <h2 className="text-3xl font-bold mb-4 flex items-center gap-2 text-game-purple">
               📸 Game Images
             </h2>
 
@@ -78,7 +77,7 @@ const SetupScreen = ({ onStartGame, onBack }: SetupScreenProps) => {
             <Button
               onClick={handleStartGame}
               disabled={!canStart}
-              className="bg-game-coral hover:bg-game-coral/90 text-white font-bold px-12 py-6 text-lg"
+              className="bg-gradient-to-r from-game-coral to-game-orange hover:from-game-orange hover:to-game-coral text-white font-bold px-14 py-7 text-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:hover:scale-100"
             >
               {!canStart && mode === "custom"
                 ? `🚀 Need ${15 - customImages.length} more images`

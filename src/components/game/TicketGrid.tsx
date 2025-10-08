@@ -24,12 +24,12 @@ const TicketGrid = ({ ticket, markedCells, onToggleCell }: TicketGridProps) => {
                   onClick={() => !isEmpty && onToggleCell(rowIdx, colIdx)}
                   disabled={isEmpty}
                   className={cn(
-                    "aspect-square rounded-lg transition-all duration-200 flex items-center justify-center text-center p-1",
+                    "aspect-square rounded-xl transition-all duration-300 flex items-center justify-center text-center p-1 border-2",
                     isEmpty
-                      ? "bg-muted cursor-not-allowed"
+                      ? "bg-muted/50 cursor-not-allowed border-transparent"
                       : isMarked
-                      ? "bg-game-coral shadow-lg scale-95"
-                      : "bg-white hover:bg-muted hover:scale-105 shadow-md cursor-pointer"
+                      ? "bg-gradient-to-br from-game-marked to-game-pink shadow-glow scale-95 border-white animate-pulse-glow"
+                      : "bg-white hover:bg-gradient-to-br hover:from-white hover:to-purple-50 hover:scale-110 shadow-soft hover:shadow-card cursor-pointer border-game-purple/20 hover:border-game-purple/50"
                   )}
                 >
                   {cell?.emoji && (
