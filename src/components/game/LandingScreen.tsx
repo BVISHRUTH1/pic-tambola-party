@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 interface LandingScreenProps {
-  onStartSetup: () => void;
+  onStartSetup: (isOnline: boolean) => void;
 }
 
 const LandingScreen = ({ onStartSetup }: LandingScreenProps) => {
@@ -18,21 +18,39 @@ const LandingScreen = ({ onStartSetup }: LandingScreenProps) => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
           <Card className="p-8 shadow-card hover:shadow-glow transition-all duration-500 hover:-translate-y-2 bg-gradient-card border-2 border-white/20">
             <div className="text-center">
-              <div className="text-7xl mb-6 animate-float">🎮</div>
+              <div className="text-7xl mb-6 animate-float">📱</div>
               <h2 className="text-3xl font-bold mb-4 text-game-purple">
-                Start New Game
+                Play Offline
               </h2>
               <p className="text-muted-foreground mb-6 text-lg">
-                Create your own game with custom images or use the default emoji collection
+                Play on a single device with custom images or default emojis
               </p>
               <Button
-                onClick={onStartSetup}
+                onClick={() => onStartSetup(false)}
+                className="bg-gradient-to-r from-game-purple to-game-pink hover:from-game-pink hover:to-game-purple text-white font-bold px-10 py-7 text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+              >
+                Setup Offline
+              </Button>
+            </div>
+          </Card>
+
+          <Card className="p-8 shadow-card hover:shadow-glow transition-all duration-500 hover:-translate-y-2 bg-gradient-card border-2 border-white/20">
+            <div className="text-center">
+              <div className="text-7xl mb-6 animate-float">🌐</div>
+              <h2 className="text-3xl font-bold mb-4 text-game-coral">
+                Host Online Game
+              </h2>
+              <p className="text-muted-foreground mb-6 text-lg">
+                Create a game and share the code with others to play together
+              </p>
+              <Button
+                onClick={() => onStartSetup(true)}
                 className="bg-gradient-to-r from-game-coral to-game-pink hover:from-game-pink hover:to-game-coral text-white font-bold px-10 py-7 text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
               >
-                Setup Game
+                Host Game
               </Button>
             </div>
           </Card>
@@ -44,7 +62,7 @@ const LandingScreen = ({ onStartSetup }: LandingScreenProps) => {
                 Join Game
               </h2>
               <p className="text-muted-foreground mb-6 text-lg">
-                Enter a game code to join an existing Tambola game.
+                Enter a game code to join an existing online game
                 <br />
                 <span className="text-sm italic">(Coming Soon!)</span>
               </p>

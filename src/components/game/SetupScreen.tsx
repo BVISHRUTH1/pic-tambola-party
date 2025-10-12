@@ -12,9 +12,10 @@ import { toast } from "sonner";
 interface SetupScreenProps {
   onStartGame: (images: GameImage[]) => void;
   onBack: () => void;
+  isOnlineMode: boolean;
 }
 
-const SetupScreen = ({ onStartGame, onBack }: SetupScreenProps) => {
+const SetupScreen = ({ onStartGame, onBack, isOnlineMode }: SetupScreenProps) => {
   const [mode, setMode] = useState<"default" | "custom">("default");
   const [customImages, setCustomImages] = useState<GameImage[]>([]);
 

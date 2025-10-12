@@ -15,7 +15,10 @@ const Index = () => {
   const [gameMode, setGameMode] = useState<GameMode>("landing");
   const [gameImages, setGameImages] = useState<GameImage[]>([]);
 
-  const handleStartSetup = () => {
+  const [isOnlineMode, setIsOnlineMode] = useState(false);
+
+  const handleStartSetup = (isOnline: boolean) => {
+    setIsOnlineMode(isOnline);
     setGameMode("setup");
   };
 
@@ -37,7 +40,11 @@ const Index = () => {
     <div className="min-h-screen bg-gradient-game">
       {gameMode === "landing" && <LandingScreen onStartSetup={handleStartSetup} />}
       {gameMode === "setup" && (
-        <SetupScreen onStartGame={handleStartGame} onBack={handleBackToLanding} />
+        <SetupScreen 
+          onStartGame={handleStartGame} 
+          onBack={handleBackToLanding}
+          isOnlineMode={isOnlineMode}
+        />
       )}
       {gameMode === "playing" && (
         <GameScreen
