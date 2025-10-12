@@ -14,7 +14,100 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      game_calls: {
+        Row: {
+          call_index: number
+          created_at: string
+          game_id: string
+          id: string
+          item_data: Json
+        }
+        Insert: {
+          call_index: number
+          created_at?: string
+          game_id: string
+          id?: string
+          item_data: Json
+        }
+        Update: {
+          call_index?: number
+          created_at?: string
+          game_id?: string
+          id?: string
+          item_data?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "game_calls_game_id_fkey"
+            columns: ["game_id"]
+            isOneToOne: false
+            referencedRelation: "games"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      game_participants: {
+        Row: {
+          device_id: string
+          game_id: string
+          id: string
+          is_host: boolean
+          joined_at: string
+        }
+        Insert: {
+          device_id: string
+          game_id: string
+          id?: string
+          is_host?: boolean
+          joined_at?: string
+        }
+        Update: {
+          device_id?: string
+          game_id?: string
+          id?: string
+          is_host?: boolean
+          joined_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "game_participants_game_id_fkey"
+            columns: ["game_id"]
+            isOneToOne: false
+            referencedRelation: "games"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      games: {
+        Row: {
+          created_at: string
+          game_code: string
+          game_mode: string
+          host_device_id: string
+          id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          game_code: string
+          game_mode: string
+          host_device_id: string
+          id?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          game_code?: string
+          game_mode?: string
+          host_device_id?: string
+          id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
